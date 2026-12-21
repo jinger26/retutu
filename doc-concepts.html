@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>装配、供电与信号 · Audio Tutu</title>
+<title>装配、供电与信号 · reTutu</title>
 <style>
 :root {
   --bg: #FBF8F1; --card: #FFFFFF; --ink: #18181B; --muted: #52525B;
@@ -134,7 +134,7 @@ html[data-theme="dark"] .dl-btn { border-color: var(--line); }
 html[data-theme="dark"] code { color: #FDE68A; }
 @media print { #fabThemeBtn, #fabLangBar, .topbar { display: none !important; } .wrap { max-width: 100%; padding: 0; } }
 </style>
-</head>
+<style>.rt-credit{display:flex;align-items:center;gap:14px 28px;flex-wrap:wrap;padding:16px 18px;margin:16px 0;border:1px solid var(--line);border-left:4px solid #0c9989;border-radius:10px;background:var(--card);color:var(--ink);font-size:14px;line-height:1.6}.rt-credit div{flex:1 1 360px}.rt-credit p{margin:4px 0 0;color:var(--muted)}.rt-credit p a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}.rt-credit a.rt-fab{background:#006d61;color:white;padding:10px 14px;border-radius:7px;font-weight:600;text-decoration:none}.rt-fab:hover{background:#005449!important}</style></head>
 <body>
 <button id="fabThemeBtn" type="button" title="切换浅色图纸 / 深色暗房模式">🌙 暗房</button>
 <header class="topbar">
@@ -143,12 +143,14 @@ html[data-theme="dark"] code { color: #FDE68A; }
 </header>
 <main class="wrap">
   <section class="page-hero">
-    <div class="kicker">Audio Tutu (v0.7) · 独立离线工程子页</div>
-    <h1>装配、供电与信号</h1>
+    <div class="kicker">reTutu (v0.8) · 独立离线工程子页</div>
+    <h1>装配、供电与信号</h1><aside class="rt-credit" aria-label="Project credits">
+<div><strong>reTutu · Jinger Zeng</strong><p>Inspired by <a href="https://benoitmaubrey.com/">Benoît Maubrey</a>’s <a href="https://benoitmaubrey.com/audio-ballerinas/"><i>Audio Ballerinas</i></a> and his light-responsive audio tutus. My independent project explores collective memory through removable skirt panels and recorded sounds.</p></div>
+<a class="rt-fab" href="https://class.textile-academy.org/2027/jinger-zeng/project/">Fabricademy · Project journal ↗</a></aside>
     <p class="sub">源文件相对路径：../design/concepts.md · 已由驾驶舱编译器转为离线阅读页面</p>
     <div class="toc-bar" aria-label="Table of Contents"><a href="#sec-2">A · Mycelium Bloom</a><a href="#sec-3">B2 · 记忆声裙</a><a href="#sec-4">C · Living Network</a><a href="#sec-5">V0.1 · 光控八音盒（首测）</a><a href="#sec-6">后续扩展备选 · ESP32-S3</a></div>
   </section>
-  <article class="doc-card"><h1 id="sec-1">Audio Tutu ｜ 菌丝记忆</h1>
+  <article class="doc-card"><h1 id="sec-1">reTutu ｜ 菌丝记忆</h1>
 <p>Gate 0 已确认。Stage 1 外观比选，尚未定型。下列工时按单片、0.4 mm 喷嘴、0.2 mm 层高、约 5 g/h 粗估，仅算 FDM 机时。未切片，不含织物、刺绣、走线和试穿。</p>
 <h2 id="sec-2">A · Mycelium Bloom</h2>
 <p>硬纱衬裙承托扇形欧根纱，沿腰带分区扣合，刺绣分支内藏可抽出灯条。掌声点亮由腰到裙边的光路。重复裁片便于复制，水平外缘易下垂。每片小夹件约 3–5 g。</p>
@@ -226,264 +228,46 @@ html[data-theme="dark"] code { color: #FDE68A; }
     color: #111827;
   }
 </style>
-<div id="fabLangBar" role="group" aria-label="Language switch">
-  <button type="button" id="fabLangZh" class="active">中文</button>
-  <button type="button" id="fabLangEn">EN</button>
-</div>
+<div id="fabLangBar" role="group" aria-label="Language"><button id="fabLangEn">EN</button><button id="fabLangZh">中文</button></div>
 <script>
-(function () {
-  const EXACT = {
-    "桌面/门牌两用低功耗毫米波墨水屏状态看板": "mmWave E-Paper Desk/Door Status Sign",
-    "端侧 AI 视觉双轴桌面追踪云台": "Edge AI Dual-Axis Vision Tracking Gimbal",
-    "桌面智能语音交互终端 · FA-VOICE-HUB": "Desktop AI Voice Hub · FA-VOICE-HUB",
-    "互动语音智能垃圾桶 · doudou-bin": "Hybrid-Process Smart Sorting Bin · doudou-bin",
-    "机械含羞草（Mechanical Mimosa）": "Mechanical Mimosa Desk Lamp",
-    "机械含羞草 v0.9.12（双动力制造交付版）": "Mechanical Mimosa v0.9.12 (Dual-Drive Fabrication Edition)",
-    "柴火创客空间 × SEEED STUDIO · 数字制造交互驾驶舱 (V0.4)": "CHAIHUO MAKERSPACE × SEEED STUDIO · DIGITAL FABRICATION COCKPIT (V0.4)",
-    "柴火创客空间 × SEEED STUDIO · 数字制造交互驾驶舱 (V0.5)": "CHAIHUO MAKERSPACE × SEEED STUDIO · DIGITAL FABRICATION COCKPIT (V0.5)",
-    "柴火创客空间 × SEEED STUDIO · 数字制造交互驾驶舱": "CHAIHUO MAKERSPACE × SEEED STUDIO · DIGITAL FABRICATION COCKPIT",
-    "适用场景": "Use Case",
-    "所需制造设备": "Lab Machines Required",
-    "供电与安全预算": "Power & Safety Budget",
-    "可维护性指标": "Serviceability",
-    "等轴测": "Isometric",
-    "正视": "Front",
-    "侧视": "Side",
-    "俯视": "Top",
-    "零件矩阵：关": "Parts Matrix: Off",
-    "零件矩阵：开": "Parts Matrix: On",
-    "爆炸系数": "Explode",
-    "特征棱线": "Crease Edges",
-    "幽灵透视 (Ghost)": "Ghost / X-Ray",
-    "参考壳/板卡": "Reference Shell",
-    "重置视角": "Reset View",
-    "居中聚焦": "Focus (F)",
-    "仅看此件": "Isolate (I)",
-    "退出独显": "Exit Isolate",
-    "隐藏此件": "Hide (H)",
-    "下载 STL": "Download STL",
-    "显示全部": "Show All",
-    "单击选中 · 双击或点 🎯 独显聚焦 · 👁 隐藏": "Click select · Double-click / 🎯 isolate · 👁 hide",
-    "左键旋转 · 右键/Shift平移 · 滚轮缩放 · 点击/双击零件聚焦独显": "Orbit (Left) · Pan (Right/Shift) · Zoom (Scroll) · Click/Dbl-Click to Inspect",
-    "分步细化装配引导（步内点选零件高亮，双击可独显聚焦）": "Step-by-Step Assembly Guide (click highlight, double-click isolate)",
-    "点击上方步骤号或「下一步」开始逐层拆解装配；单击或双击任意零件即可近距离聚焦独显。": "Click a step or 'Next' to inspect layer by layer; click or double-click any part to zoom & isolate.",
-    "← 上一步": "← Prev",
-    "下一步 →": "Next →",
-    "▶ 自动播放": "▶ Auto Play",
-    "⏸ 暂停播放": "⏸ Pause",
-    "整机视图": "Full View",
-    "3D 打印与结构件": "3D-Printed & Structural Parts",
-    "自制 PCB 板卡": "Custom PCBs",
-    "外购电子与模组": "COTS Electronics & Modules",
-    "标准五金紧固件": "Hardware & Fasteners",
-    "标准五金与紧固件": "Hardware & Fasteners",
-    "03 电子工程接线图与工程剖面 / 概念图": "03 Wiring Diagram, Cross-Section & Concept Views",
-    "分步细化装配引导（步内点选零件高亮，不跳转整机）": "Step-by-Step Assembly Guide (click parts to highlight)",
-    "左键旋转 · 滚轮缩放 · 支持零件矩阵平铺与分步装配引导": "Drag to orbit · Scroll to zoom · Parts Matrix & step-by-step assembly",
-    "点击上方步骤号或「下一步」开始逐层拆解装配；也可点击右上角「零件矩阵」一键平铺清点全部零件。": "Click a step number or 'Next' to inspect assembly layer by layer, or toggle 'Parts Matrix' to lay out all parts.",
-    "01 交互式 3D 装配视口（WebGL 硬件深度缓冲 · 真 STL 离线渲染）": "01 Interactive 3D Assembly Viewport (WebGL · Offline STL)",
-    "02A KiCad 原生电路原理图（板内电气逻辑）": "02A Native KiCad 9 Schematic (On-Board Circuit Logic)",
-    "02 KiCad 原生双面覆铜 PCB 蓝图（F.Cu / B.Cu）": "02 Native KiCad 9 2-Layer Copper-Pour PCB Blueprints (F.Cu / B.Cu)",
-    "03 电子工程接线图与外观概念图": "03 Engineering Wiring Diagram & Concept Sketch",
-    "04 引脚映射表与 1:1 物料清单（BOM）": "04 Pinout Table & 1:1 Bill of Materials (BOM)",
-    "05 G1–G5 现场制造验收单与源文件下载": "05 G1–G5 Lab Verification Checklist & Source Downloads",
-    "⚡ 重要待办与待拍板决策（Action Required）": "⚡ Pending Decisions & Open Actions",
-    "阻塞待修": "Blocker",
-    "待拍板": "Decision",
-    "待实测": "Verify",
-    "待采购": "Procure",
-    "00 需求基线与边界（Stage 0 PRD）": "00 Requirements Baseline & Scope (Stage 0 PRD)",
-    "外观与工业设计方案对比（Stage 1 Concept Options）": "Industrial Design Concept Options (Stage 1)",
-    "外观与工业设计定型（概念方案 + 正交三视图）": "Industrial Design & Orthographic 3-View (Stage 1)",
-    "Stage 1 外观方案对比与正交三视图标定，拍板后进入参数化 3D 建模": "Stage 1 concept comparison & orthographic 3-view calibration before parametric 3D CAD",
-    "Stage 1B 正交三视图标定卡（FRONT | SIDE | TOP）": "Stage 1B Orthographic 3-View Reference Sheet (FRONT | SIDE | TOP)",
-    "1:1 真实 STL 工程剖面图（壁厚 / 轴插入 / 接口穿孔核验）": "1:1 Real STL Cross-Section (Wall Thickness / Shaft Engagement / Port Clearance)",
-    "3D 机械结构装配与 1:1 工程剖面（WebGL 硬件深度缓冲 · 真 STL）": "3D Mechanical Assembly & 1:1 Cross-Section (WebGL · Offline STL)",
-    "电路原理图与双面覆铜 PCB 蓝图（KiCad 9 原生导出）": "KiCad 9 Schematic & 2-Layer Copper-Pour PCB Blueprints",
-    "KiCad 原生电路原理图（板内电气逻辑 · kicad-cli sch export svg）": "Native KiCad 9 Schematic (On-Board Logic · kicad-cli sch export svg)",
-    "电子工程标准接线图（板外线束与接插件）": "Engineering Wiring Diagram (Off-Board Harnesses & Connectors)",
-    "板外线束、供电与接插件连接关系，与板内 KiCad 原理图独立分离": "Off-board harnesses, power rails & connectors, separated from on-board KiCad schematic",
-    "点击卡片对比风格与制造权衡，拍板后进入参数化 3D 建模": "Click a card to compare form & fabrication trade-offs before parametric 3D CAD",
-    "推荐方案": "Recommended",
-    "已选定": "Selected",
-    "S0 需求 PRD": "S0 PRD",
-    "S1 外观与方案": "S1 Concept ID",
-    "S2 实测与约束": "S2 Specs & Lock",
-    "S3 机电软生成": "S3 CAD/PCB/FW",
-    "S4 硬门禁体检": "S4 Hard Gates",
-    "S5 交付就绪": "S5 Ready",
-    "🌙 暗房": "🌙 Dark",
-    "☀ 浅色": "☀ Light",
-    "仅 F.Cu 顶层": "F.Cu Top Only",
-    "仅 B.Cu 底层": "B.Cu Bottom Only",
-    "F.Cu 顶层覆铜 + 丝印 + 板框": "F.Cu Top Copper + Silkscreen + Edge",
-    "B.Cu 底层覆铜 + 板框": "B.Cu Bottom Copper + Edge",
-    "顶层（F.Cu + 丝印）": "Top Layer (F.Cu + Silkscreen)",
-    "底层（B.Cu 覆铜）": "Bottom Layer (B.Cu Copper Pour)",
-    "双面并排": "Side-by-Side",
-    "电子工程接线图": "Engineering Wiring Diagram",
-    "外观概念图": "Concept Sketch",
-    "引脚映射表": "Pinout Mapping",
-    "1:1 物料清单（BOM）": "1:1 Bill of Materials (BOM)",
-    "源文件下载": "Manufacturing File Downloads",
-    "G1–G5 现场制造与验收进度（自动保存在浏览器）": "G1–G5 Lab Fabrication & Verification Checklist (Auto-Saved)",
-    "标准 EE 电源树与 5 路防呆线束图 5 路防呆接插件 · 轮辐 4 大开放扇区": "Standard EE Power Tree & 5-Channel Keyed Harness Diagram",
-    "v0.9.12 双路线电路原理图、2 层双面覆铜布线图与丝印检视器 KiCad 9.0.6 0错误 · 双面覆铜 · Gerber ZIP": "v0.9.12 Dual-Route Schematics, 2L Copper-Pour PCB & Silkscreen Inspector",
-    "v0.9.12 实物制造与操作手册（点击即弹窗阅读，零 .md 源码）": "v0.9.12 Fabrication & Operation Manuals (Formatted In-Page Reader)",
-    "v0.9.12 制造交付包（一键下载分类 ZIP + 6 大标准目录）": "v0.9.12 Fabrication Packages (One-Click ZIP + 6 Standard Folders)",
-    "Live 3D 工程视图卡片 单源真相 · 取代过期 2D 矢量插图": "Live 3D Engineering View Cards (Single Source of Truth)",
-    "← 返回驾驶舱主页": "← Back to Cockpit Home",
-    "制造计划与工艺卡": "Manufacturing Plan",
-    "制造计划与工艺卡（Manufacturing Plan）": "Manufacturing Plan & Fabrication Playbook",
-    "查看完整制造计划 →": "Open Manufacturing Plan →",
-    "打开完整制造计划 →": "Open Manufacturing Plan →",
-    "📋 打开完整制造计划与工艺卡 →": "📋 Open Manufacturing Plan & Playbook →",
-    "打开固件烧录指引 →": "Open Firmware & Flashing Guide →",
-    "独立工程子页：": "Companion Pages:",
-    "G1–G5 现场制造验收单与分类交付清单": "G1–G5 Lab Verification Checklist & Categorized Delivery Matrix",
-    "全部制造与工程文件（按用途分组 · 相对路径本地交付）": "All Fabrication & Engineering Files (Grouped by Role · Local Relative Delivery)",
-    "文件与相对路径": "File & Relative Path",
-    "用途与去向": "Role & Destination",
-    "大小": "Size",
-    "操作": "Action",
-    "下载": "Download",
-    "打开阅读 →": "Read Page →",
-    "下载 Gerber": "Download Gerber",
-    "01 · 3D 打印件 STL": "01 · 3D-Printable STLs",
-    "02 · PCB 制板包（Gerber）": "02 · PCB Fabrication Packages (Gerber)",
-    "03 · 电子工程源文件与蓝图": "03 · Electronics Sources & Blueprints",
-    "04 · 固件源码与烧录指引": "04 · Firmware & Flashing Guide",
-    "05 · BOM 与 3D 装配参考模型（⚠️ 勿直接打印）": "05 · BOM & 3D Assembly Reference Models (⚠️ Do Not Print)",
-    "06 · 工程文档、制造计划与避坑账本": "06 · Engineering Docs, Manufacturing Plan & Pitfalls Ledger",
-    "分批启动路线图": "Phased Fabrication Roadmap",
-    "✅ 批次 A｜现在即可启动": "✅ Batch A | Ready to Start Now",
-    "⏳ 批次 B｜需等实物核验 / 采购后定稿": "⏳ Batch B | Gated Pending Verification / Procurement",
-    "✅ 现在即可启动": "✅ Ready to Start Now",
-    "⏳ 需核验/采买后再定稿": "⏳ Gated Pending Verification",
-    "3D 打印工艺卡（仅含可打印件 · 已隔离 PCB 参考模型）": "3D Printing Job Sheet (Printable STLs Only · PCB Ref Models Isolated)",
-    "PCB 制板下单参数卡": "PCB Ordering Specification",
-    "采购与备料清单（1:1 BOM）": "Procurement & 1:1 BOM",
-    "焊接、烧录与首次限流通电顺序": "Soldering, Flashing & Current-Limited Bring-up",
-    "总装顺序与 G1–G5 现场验收闭环": "Assembly Sequence & G1–G5 Lab Acceptance"
-  };
-
-  const REPLACE_RULES = [
-    [/^外观与工业设计定型（概念方案 \+ 正交三视图）$/, "Industrial Design & Orthographic 3-View (Stage 1)"],
-    [/^3D 机械结构装配与 1:1 工程剖面（WebGL 硬件深度缓冲 · 真 STL）$/, "3D Mechanical Assembly & 1:1 Cross-Section (WebGL · Offline STL)"],
-    [/^电路原理图与双面覆铜 PCB 蓝图（KiCad 9 原生导出）$/, "KiCad 9 Schematic & 2-Layer Copper-Pour PCB Blueprints"],
-    [/^电子工程标准接线图（板外线束与接插件）$/, "Engineering Wiring Diagram (Off-Board Harnesses & Connectors)"],
-    [/^交互式 3D 装配视口（WebGL 硬件深度缓冲 · 真 STL 离线渲染）$/, "Interactive 3D Assembly Viewport (WebGL · Offline STL)"],
-    [/^KiCad 原生电路原理图（板内电气逻辑）$/, "Native KiCad 9 Schematic (On-Board Circuit Logic)"],
-    [/^KiCad 原生双面覆铜 PCB 蓝图（F\.Cu \/ B\.Cu）$/, "Native KiCad 9 2-Layer Copper-Pour PCB Blueprints (F.Cu / B.Cu)"],
-    [/^电子工程接线图与外观概念图$/, "Engineering Wiring Diagram & Concept Sketch"],
-    [/^电子工程接线图与工程剖面 \/ 概念图$/, "Wiring Diagram, Cross-Section & Concept Views"],
-    [/^引脚映射表与 1:1 物料清单（BOM）$/, "Pinout Table & 1:1 Bill of Materials (BOM)"],
-    [/^G1–G5 现场制造验收单与源文件下载$/, "G1–G5 Lab Verification Checklist & Source Downloads"],
-    [/^整机装配总览（共\s*(\d+)\s*步）$/, "Full Assembly Overview ($1 Steps)"],
-    [/^第\s*(\d+)\s*步$/, "Step $1"],
-    [/^全部板卡\s*\((\d+)\)$/, "All Boards ($1)"],
-    [/^(\d+)\s*项待处理$/, "$1 open"],
-    [/^(\d+)\s*项$/, "$1 items"],
-    [/^整机装配\s*·\s*(\d+)\s*件\s*STL/, "Full Assembly · $1 STLs"],
-    [/包络\s*/, "Envelope "],
-    [/^零件矩阵：关$/, "Parts Matrix: Off"],
-    [/^零件矩阵：开$/, "Parts Matrix: On"]
-  ];
-
-  const savedOrig = new WeakMap();
-  let currentLang = "zh";
-
-  function translateString(s) {
-    const t = s.trim();
-    if (!t) return null;
-    if (Object.prototype.hasOwnProperty.call(EXACT, t)) {
-      return s.replace(t, EXACT[t]);
-    }
-    let out = t;
-    let changed = false;
-    for (const [re, rep] of REPLACE_RULES) {
-      if (re.test(out)) {
-        out = out.replace(re, rep);
-        changed = true;
-      }
-    }
-    return changed ? s.replace(t, out) : null;
-  }
-
-  function walkTextNodes(root, fn) {
-    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
-      acceptNode(node) {
-        const p = node.parentElement;
-        if (!p) return NodeFilter.FILTER_REJECT;
-        const tag = p.tagName;
-        if (tag === "SCRIPT" || tag === "STYLE" || tag === "SVG" || p.closest("#fabLangBar")) {
-          return NodeFilter.FILTER_REJECT;
-        }
-        return node.nodeValue && node.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
-      }
-    });
-    let n;
-    while ((n = walker.nextNode())) fn(n);
-  }
-
-  // Project title (hero <h1> and <title>) localized from the optional manifest `title_en`.
-  const titleZh = document.querySelector("h1[data-en-title]");
-  const titleTag = document.querySelector("title[data-en-title]");
-  if (titleZh) titleZh.setAttribute("data-zh-title", titleZh.textContent);
-  if (titleTag) titleTag.setAttribute("data-zh-title", titleTag.getAttribute("data-zh-title") || titleTag.textContent.split(" · ")[0]);
-
-  function applyLang(lang) {
-    currentLang = lang;
-    const isEn = lang === "en";
-    document.documentElement.lang = isEn ? "en" : "zh-CN";
-    walkTextNodes(document.body, (node) => {
-      if (!savedOrig.has(node)) savedOrig.set(node, node.nodeValue);
-      const orig = savedOrig.get(node);
-      if (isEn) {
-        const tr = translateString(orig);
-        if (tr !== null) node.nodeValue = tr;
-      } else {
-        node.nodeValue = orig;
-      }
-    });
-    if (titleZh) {
-      const enT = titleZh.getAttribute("data-en-title");
-      if (enT) titleZh.textContent = isEn ? enT : titleZh.getAttribute("data-zh-title");
-    }
-    if (titleTag) {
-      const enT = titleTag.getAttribute("data-en-title");
-      if (enT) titleTag.textContent = (isEn ? enT : titleTag.getAttribute("data-zh-title")) + " · 柴火×Seeed 制造驾驶舱";
-    }
-    document.getElementById("fabLangZh").classList.toggle("active", !isEn);
-    document.getElementById("fabLangEn").classList.toggle("active", isEn);
-    try { localStorage.setItem("fab_lang", lang); } catch (e) {}
-  }
-
-  document.getElementById("fabLangZh").addEventListener("click", () => applyLang("zh"));
-  document.getElementById("fabLangEn").addEventListener("click", () => applyLang("en"));
-
-  // Re-translate dynamic button text (e.g., Parts Matrix toggle / Step transitions) when in EN mode
-  const btnMatrix = document.getElementById("btnMatrix");
-  if (btnMatrix) {
-    btnMatrix.addEventListener("click", () => {
-      if (currentLang === "en") {
-        setTimeout(() => {
-          const tr = translateString(btnMatrix.textContent || "");
-          if (tr) btnMatrix.textContent = tr;
-        }, 0);
-      }
-    });
-  }
-
-  const params = new URLSearchParams(window.location.search);
-  const q = params.get("lang");
-  let saved = null;
-  try { saved = localStorage.getItem("fab_lang"); } catch (e) {}
-  if (q === "en" || (!q && saved === "en")) {
-    applyLang("en");
-  }
+(()=>{
+const map={"装配、供电与信号 · reTutu": "Assembly, power and signals · reTutu", "切换浅色图纸 / 深色暗房模式": "Switch between light and dark themes", "🌙 暗房": "🌙 Dark", "← 返回驾驶舱主页": "← Dashboard", "制造计划与工艺卡": "Manufacturing plan", "一页纸 PRD": "Project brief", "装配、供电与信号": "Assembly, power and signals", "reTutu (v0.8) · 独立离线工程子页": "reTutu (v0.8) · Engineering notes", "源文件相对路径：../design/concepts.md · 已由驾驶舱编译器转为离线阅读页面": "Source · design/concepts.md", "B2 · 记忆声裙": "B2 · Sound and Memory", "V0.1 · 光控八音盒（首测）": "V0.1 · Light-controlled music box", "后续扩展备选 · ESP32-S3": "Future option · ESP32-S3", "reTutu ｜ 菌丝记忆": "reTutu | Mycelium of Memories", "Gate 0 已确认。Stage 1 外观比选，尚未定型。下列工时按单片、0.4 mm 喷嘴、0.2 mm 层高、约 5 g/h 粗估，仅算 FDM 机时。未切片，不含织物、刺绣、走线和试穿。": "The brief is approved. We are comparing three designs. Print times assume a 0.4 mm nozzle, 0.2 mm layers and roughly 5 g/h per panel. Estimates exclude fabric work, embroidery, wiring and fittings. No parts have been sliced yet.", "硬纱衬裙承托扇形欧根纱，沿腰带分区扣合，刺绣分支内藏可抽出灯条。掌声点亮由腰到裙边的光路。重复裁片便于复制，水平外缘易下垂。每片小夹件约 3–5 g。": "A stiff underskirt supports removable organza fans fastened to the waistband. Applause lights up embroidered branches from waist to hem. The panels are easy to repeat, but their edges may sag. Allow 3–5 g of printed clips per panel.", "参考": "Inspired by ", "与": " and ", "。半透明 PP 扇片圆角包边，红绳穿加固孔连接，腰带承担采样器与扬声器托架重量。菌丝刺绣在缝边对齐。手影触发八音盒，光引向下一位作者的录音。先做相邻两片验证遮光、板片共振及转身净空。图中双扬声器为意向，首测单声道。每片护线与固定件暂估 5–10 g，不含公共托架。": ". Red cords lace rounded, bound polypropylene panels together through reinforced holes. The belt carries the sampler and speaker mounts. Embroidered branches line up at each seam. A hand shadow triggers a music box and a light points toward another contributor’s recording. Test two adjacent panels for shading, resonance and clearance when turning. The image shows two speakers. Start with one mono speaker. Allow 5–10 g per panel for cable guides and fasteners, excluding shared mounts.", "分段 TPU 网架穿入腰侧布套，纱层承托，末端光纤束接可拆光源。转身带动光束摆动，动作快慢控制节奏。舞台轮廓明显，重点验证勾挂、弯折与回弹。单片网架约 15–30 g。": "Segmented TPU arches slide into fabric sleeves at the hips. Tulle supports the frame and a removable light source illuminates the fiber tips. Turning moves the fibers and changes the tempo. Test the frame for snagging and springback. Allow 15–30 g per panel.", "候选主控": "Candidate controller · ", "读取单个 Grove Light Sensor（D0/A0）。遮光播放，持续遮挡不重启，移开停止。先独立测试": " reads a single Grove Light Sensor on D0/A0. Cover the sensor to play, hold to continue without restarting and uncover to stop. First test the ", "与 microSD、扬声器，再联调。官方规格表和串口示例不一致，确认模块接口和电平后才考虑 D6 TX 与 D7 RX。尚未实测。": " with a microSD card and speaker. The specification and serial example disagree. Confirm the interface and logic levels before using D6 TX and D7 RX.", "先固定承重腰带，再挂两片、断电插接、收束导线。控制器与可拆电源分置腰侧，扬声器朝外，麦克风与扬声器分开。先静态检查，再试穿转身。片号关联本地音频，换位后需同步更新映射。": "Fit the belt first. Mount two panels, connect with the power off and secure the cables. Balance the controller and power pack on opposite hips. Point the speaker out and separate it from the microphone. Check the fit before turning. Each panel ID maps to a local sound file. Update the mapping when swapping panels.", "mermaid flowchart TD P[\"可拆 5V 电源\"] --> S[\"总开关与过流保护\"] S --> X[\"XIAO ESP32-S3\"] S --> L[\"5V 可寻址灯\"] S --> A[\"I²S 功放与扬声器\"] X -->|3.3V 稳压输出| T[\"光感、IMU、数字麦克风\"] T -->|ADC / I²C / I²S| X X -->|音频| A X -->|经电平转换| L X <-->|SPI| M[\"microSD 采样库\"] S --> R[\"独立 3.3V 稳压\"] R --> M": "Power · Removable 5 V supply → main switch and overcurrent protection → XIAO ESP32-S3, addressable LEDs, I²S amplifier and speaker. A separate 3.3 V regulator supplies the microSD card. Signals · The XIAO powers the light sensor, IMU and digital microphone at 3.3 V. Read via ADC, I²C and I²S. Drive LEDs through a level shifter and read the card over SPI.", "仓库候选 catalog/seeed-cots/xiao-esp32s3.yaml。外设候选为光敏分压、六轴 IMU、I²S 麦克风、MAX98357A、WS2813。仅示意供电和信号方向，各支路共地。两片先试，待核对引脚、音频收发资源、峰值电流、2 小时续航及整套 100–150 美元预算。未做电路或穿戴验证。": "Candidate board file · catalog/seeed-cots/xiao-esp32s3.yaml. Options include a light-sensitive voltage divider, six-axis IMU, I²S microphone, MAX98357A and WS2813. All branches share ground. Before expanding beyond two panels, verify pin assignments, audio input and output, peak current, two-hour runtime and the $100–150 budget. Circuit and wearable tests are pending.", "一页纸 PRD · reTutu": "Project brief · reTutu", "源文件相对路径：../prd.md · 已由驾驶舱编译器转为离线阅读页面": "Source · prd.md", "集体记忆 · Collective Memory": "Collective memory", "一段可以现场演示的互动（映射提案）": "A performance scenario", "声音库与 Interspecies": "Sound library and Interspecies", "首版范围": "First version", "约束与验收建议": "Constraints and acceptance tests", "reTutu · 会聆听的裙摆": "reTutu · A skirt that listens", "Stage 0 ｜ v0.4 讨论稿 ｜ 2026-12-17 ｜ Jinger 已确认需求方向，进入 Stage 1": "Stage 0 | Brief v0.4 | 17 December 2026 | Jinger approved the direction for Stage 1.", "体验目标": "Experience", "让观众用掌声点亮裙摆，让穿戴者用光影和动作演奏。作品同时是一件互动服装、一件可穿戴乐器，以及能在创客工作坊逐片复刻的开源教具。": " Audience members light up the skirt with applause. The wearer plays it through movement and shadow. The garment doubles as an instrument and a kit that workshop participants can recreate one panel at a time.", "作品形态": "Format", "参与者各自制作独立的菌丝模块，共同组装成一条由 Jinger 穿戴和演奏的裙子。首版不要求离身独立展出。": " Contributors make individual mycelium panels and assemble them into a skirt for Jinger to wear and play. A freestanding installation is outside the first release.", "与 Rachel Taylor 的合作以菌丝网络隐喻人与人之间的连接。reTutu 拟用声音呈现这些关系。参与者可为录音附上一句回忆，说明它与谁、何处或哪段经历有关。": "In my collaboration with Rachel Taylor, mycelium represents the connections between people. Each contributor can pair a recording with a short memory of a person, place or experience.", "互动提案（待确认）｜每片裙摆关联一段声音记忆。触发八音盒采样后，灯光沿分支指向另一位参与者回应它的节点。观众可选择是否继续聆听。": "Proposed interaction · Each panel holds a sound memory. After the music box plays, light follows a branch toward another person’s response. The listener chooses whether to continue.", "状态": "State", "触发与反馈": "Trigger and response", "待机": "Idle", "安静、光照稳定、身体静止时，裙摆微亮，扬声器静音。": "In quiet, steady light with no movement, the skirt glows softly and the speaker stays silent.", "聆听": "Listen", "环境声增强时灯光随之起伏。掌声越强，光脉冲越亮。": "Light pulses follow the surrounding sound. Louder applause produces brighter pulses.", "演奏": "Play", "手遮住感光区再移开，触发当前声音包的一段采样。持续遮挡不重复触发。": "Cover and release the sensor to trigger one sample from the current sound bank. Holding it covered does not retrigger playback.", "合奏": "Ensemble", "有环境声且身体摆动时，环境声强弱控制播放力度，动作控制触发节奏，光影选择采样。灯光同步响应。": "As the wearer moves, ambient sound controls volume, motion sets the rhythm and shadows select samples. Light follows the performance.", "动作停止后回到聆听或待机。单独遮光也能演奏。采样离线播放。需验证灯光不会误触感光区，扬声器不会让裙摆持续自激。": "When movement stops, return to listening or idle. Shadow alone can trigger offline playback. Check that the LEDs and speaker do not retrigger the sensors.", "采用采样播放（Sampler）。首版建议用八音盒和另一组声音验证换包，无需改固件。环境拾音用于互动，首版不要求裙装现场录音。": "Test switching between the music box and a second sound bank without changing firmware. The microphone senses ambient sound. Recording on the garment is optional for later versions.", "未来导入 Interspecies 团队采集的物种录音，记录物种名、录音者、采集时间、地点概况与使用许可。建议提供原声聆听模式，单次完整播放，保留原速和原调。另设创作模式探索切片、叠加与变调。": "Future Interspecies recordings will include species, recordist, date, general location and permissions. A listening mode would preserve pitch, speed and full duration. A creative mode could allow slicing, layering and pitch shifts.", "计算设计的可拆裙片、多层纱与可拆电子模块。建议先验证一片，再扩展到真人裙装。": "Start with one digitally designed panel, layered tulle and removable electronics before making a full-size skirt.", "基础拾音、光感、动作感知、LED 和独立发声。优先尝试单块 Seeed XIAO，具体型号、接口与供电电流待核验。": "Explore ambient sound, light and motion sensing, LEDs and onboard playback with one Seeed XIAO. Verify the board, interfaces and current draw.", "教学交付包括单片材料清单、接线图、装配步骤和三个独立互动练习。开源许可待定。": "Teaching materials will include a parts list, wiring diagram, assembly steps and three exercises for a single panel. Licensing is pending.", "触摸和蓝牙 MIDI 暂列可选。暂缓复杂音频分析、Edge AI、语音助手和机械驱动。": "Touch and Bluetooth MIDI are optional. Advanced audio analysis, edge AI, voice control and mechanical actuation are deferred.", "室内展览、穿戴演示及现场表演。整套原型预算 100–150 美元，可拆卸充电电源，目标续航至少 2 小时。可用缝纫、手焊、FDM 和激光切割，后续可打样 PCB。": "For indoor exhibitions, wearable demos and live performance. Target budget $100–150, with a removable rechargeable supply lasting at least two hours.", "分别拍手、遮光和摆动，旁观者能辨认每种动作对应的反馈。固定光照和动作后，改变环境声能听出力度变化。": "Test applause, shadow and movement separately. Observers should distinguish each response. Vary ambient sound while holding light and motion steady to check volume changes.", "外部刺激停止后声光回到待机。单独播放自身声音或点亮自身灯光不触发连续循环。": "When external input stops, the system returns to idle without triggering itself.", "以演示亮度和音量运行 2 小时并记录功耗。拆下电子件后可重新装回，无需拆线或焊接。": "Run for two hours at demo brightness and volume. Log consumption. Remove and reinstall electronics without cutting wires or soldering.", "一名新手按公开文档独立装好单片并完成三个练习。": "A beginner assembles one panel and completes three exercises using the published instructions.", "离线触发八音盒，切换声音包后以相同动作播放另一段采样，再切回八音盒。": "Play the music box offline, switch banks, repeat the gesture and switch back.", "建议两位参与者按同一接口说明分别制作一片。组装后，穿戴者能走动、转身并分别触发两段声音。": "Two contributors independently build compatible panels. The wearer can walk, turn and trigger each recording separately.", "待确认": "Open questions", "首件尺度、腰围与裙长、物种原声与混音的切换方式、交付日期。以上为设计目标，尚无实测结果。": " Prototype size, waist measurement, skirt length, switching between original and remixed recordings, and deadline. These are targets awaiting physical tests.", "reTutu · 柴火×Seeed 制造驾驶舱": "reTutu · Fabrication dashboard", "柴火创客空间 × Seeed Studio · 数字制造交互驾驶舱 (v0.8)": "Chaihuo × Seeed Studio · Digital fabrication dashboard (v0.8)", "互动服装 · 可穿戴乐器 · 开源教学套件": "Interactive fashion · Wearable instrument · Open-source teaching kit", "Gate 0 已确认 · Stage 1 外观比选": "Brief approved · Stage 1 design review", "适用场景": "Audience", "穿戴者、观众与工作坊学员": "Wearers, audiences and workshop participants", "所需制造设备": "Making methods", "缝纫 · 手焊 · FDM · 激光切割": "Sewing · Hand soldering · FDM · Laser cutting", "供电与安全预算": "Power and runtime", "可拆卸充电电源，目标 ≥ 2 小时": "Removable rechargeable pack · Target ≥ 2 hours", "可维护性指标": "Maintenance", "电子模块可拆换": "Replaceable electronics", "S0 需求 PRD": "S0 Brief", "S1 外观与方案": "S1 Concepts", "S2 实测与约束": "S2 Measurements", "S3 机电软生成": "S3 Engineering", "S4 硬门禁体检": "S4 Verification", "S5 交付就绪": "S5 Release", "🔴 暂不可进入制造 · NOT READY": "🔴 Not ready for fabrication", "当前存在未清零阻塞项或未到 Stage 5，请先完成门禁闭环": "Resolve pending decisions and complete the checks before fabrication.", "当前处于 Stage 1/5，尚未完成全部硬门禁。": "Currently at Stage 1 of 5. Validation is incomplete.", "查看完整制造计划 →": "View manufacturing plan →", "⏳ 需核验/采买后再定稿": "⏳ Verify parts before finalizing", "选择 A、B2 或 C 作为三视图基础": "Choose A, B2 or C for the three-view drawing", "独立工程子页：": "Project documents", "📋 打开完整制造计划与工艺卡 →": "📋 Manufacturing plan →", "📄 一页纸 PRD →": "📄 Project brief →", "📄 装配、供电与信号 →": "📄 Assembly, power and signals →", "⚡ 重要待办与待拍板决策（Action Required）": "⚡ Decisions and next steps", "1 项待处理": "1 item pending", "待拍板": "Decision needed", "需求基线与边界（Stage 0 PRD）": "Project brief and scope", "Gate 0 对齐结果 · 确认后进入外观与概念方案": "Stage 0 approved · Comparing concepts", "产品目标": "Project goal", "参与者各自制作菌丝模块，共同组装成一条由 Jinger 穿戴和演奏的裙子。以菌丝网络隐喻集体记忆与人际连接。提案是每片裙摆关联一段声音，让光线引导观众找到另一位参与者的回应。观众用掌声点亮裙摆，穿戴者用光影和动作演奏。延续原作采样器，未来让观众听到 Interspecies 采集的物种原声。": "Contributors make individual panels that Jinger assembles into a playable skirt. Mycelium represents collective memory. Each panel could carry a recording, with light guiding listeners to another person’s response. Applause lights the skirt and the wearer plays it through movement and shadow. Future sound banks could include species recordings from Interspecies.", "核心状态机": "Interaction modes", "待机 · 微光静音": "Idle · Soft glow and silence", "聆听 · 环境声控制灯光强弱": "Listen · Ambient sound controls brightness", "演奏 · 遮光再放开触发采样": "Play · Cover and release to trigger a sample", "合奏 · 环境声控制力度，动作控制节奏，光影选择采样": "Ensemble · Sound controls volume, motion sets tempo and light selects samples", "本期范围（做）": "In scope", "V0.1 首测 · XIAO CH32X035 + Grove Light Sensor + Grove MP3 V3，遮光播放八音盒，移开停止。接口待实测。": "V0.1 bench test · XIAO CH32X035, Grove Light Sensor and Grove MP3 V3. Cover to play the music box and uncover to stop. Interface verification pending.", "离线采样播放，建议用八音盒与另一组声音验证换包": "Offline playback with interchangeable music-box and field-recording sound banks", "可拆卸计算设计裙片、基础拾音、光感、动作感知、LED 与独立发声": "Removable panels, sound, light and motion sensors, LEDs and a speaker", "优先单块 XIAO，整套 100–150 美元，续航目标至少 2 小时": "One XIAO preferred · $100–150 budget · At least two hours of runtime", "单片教学材料清单、接线图、装配步骤和三个练习": "Single-panel parts list, wiring, assembly and three exercises", "边界排除（不做）": "Outside the first release", "触摸与蓝牙 MIDI 可选，暂缓复杂音频分析、Edge AI、语音助手与机械驱动": "Touch and Bluetooth MIDI are optional. Advanced audio analysis, edge AI, voice control and actuators can wait.", "外观与工业设计定型（概念方案 + 正交三视图）": "Design concepts and orthographic views", "Stage 1 外观方案对比与正交三视图标定，拍板后进入参数化 3D 建模": "Choose a concept before preparing three views and a parametric model.", "菌丝绽放": "Mycelium Bloom", "掌声沿欧根纱扇片向外点亮刺绣。": "Applause lights the embroidery from the waist to the edge of each organza fan.", "+ 经典轮廓，扇片易复制": "+ Classic silhouette with repeatable panels", "- 外缘需支撑，易下垂": "− Outer edges need support to prevent sagging", "单片 FDM 粗估 · 低 · 约 0.6–1 h": "FDM per panel · Easy · 0.6–1 h estimated", "记忆碎片": "Memory Fragments", "推荐方案": "Recommended", "半透明硬挺裙片、外露采样器与扬声器，手影触发声音回应。": "A hand shadow triggers a recording on a skirt of translucent panels with visible speakers and sampler.", "+ 保留作者手作特征，方便替换": "+ Each contributor’s handiwork stays visible and replaceable", "- 须验证板片共振与转身净空": "− Test resonance and turning clearance", "单片 FDM 粗估 · 中 · 约 1–2 h，不含公共托架": "FDM per panel · Moderate · 1–2 h excluding shared mounts", "生长网络": "Living Network", "转身带动柔性网架和发光纤维。": "Flexible arches and luminous fibers sway with each turn.", "+ 动态轮廓鲜明": "+ Expressive silhouette in motion", "- 须验证回弹和勾挂": "− Test for snagging and springback", "单片 FDM 粗估 · 高 · 约 3–6 h": "FDM per panel · Advanced · 3–6 h estimated", "3D 机械结构装配与 1:1 工程剖面（WebGL 硬件深度缓冲 · 真 STL）": "3D assembly and full-scale sections", "左键旋转 · 右键/Shift平移 · 滚轮/双指缩放 · O正交 · X剖切 · M测距": "Drag to rotate · Shift-drag to pan · Scroll to zoom · O projection · X section · M measure", "⏳ 等待 Stage 3 点亮 · 3D 参数化结构装配": "Stage 3 · 3D assembly pending", "完成外观方案拍板与实测尺寸锁参后，AI 将生成流形封闭 STL 并自动点亮本交互式 WebGL 3D 视口。": "The interactive model will appear after concept selection, physical measurements and closed STL generation.", "点击轴端吸附 6 面视图 · 点击中心重置 (R)": "Select an axis for a standard view or the center to reset (R).", "等轴测": "Isometric", "正": "Front", "后": "Back", "右": "Right", "左": "Left", "顶": "Top", "底": "Bottom", "切换正交/透视投影 (O)": "Toggle orthographic and perspective projection (O)", "透视": "Perspective", "开启实时 3D 剖切面 (X)": "Toggle section plane (X)", "✂ 剖切": "✂ Section", "3D 两点表面测距 (M)": "Measure between two surface points (M)", "📏 测距": "📏 Measure", "快捷键 R": "Shortcut R", "重置": "Reset", "零件矩阵：关": "Parts grid off", "导出当前 3D 视口 PNG 截图": "Export the current view as a PNG", "折叠/展开零件栏": "Toggle parts panel", "全屏展开/还原视口": "Toggle full screen", "点击模型表面选取第 1 点…": "Choose the first point on the model…", "清除": "Clear", "退出": "Exit", "快捷键 F": "Shortcut F", "居中聚焦": "Focus", "快捷键 I": "Shortcut I", "仅看此件": "Isolate", "快捷键 H": "Shortcut H", "隐藏此件": "Hide", "下载 STL": "Download STL", "快捷键 Esc": "Shortcut Esc", "3D 实时剖切": "Live section", "X (YZ面)": "X (YZ plane)", "Y (XZ面)": "Y (XZ plane)", "Z (水平面)": "Z (horizontal)", "翻转保留侧": "Reverse the visible side", "⇄ 反向": "⇄ Reverse", "关闭": "Close", "爆炸": "Explode", "爆炸展开方向": "Explosion direction", "Z 轴向": "Z axis", "径向": "Radial", "全局不透明度": "Overall opacity", "透明": "Transparent", "快捷键 E": "Shortcut E", "棱线": "Edges", "幽灵": "Ghost", "搜索零件/硬件名称…": "Search parts or hardware…", "全显": "Show all", "单击选中 · 双击/🎯独显 · 👁隐藏（含内部参考体）": "Select a part · Double-click to isolate · Use the eye to hide", "电路原理图与双面覆铜 PCB 蓝图（KiCad 9 原生导出）": "Schematic and two-layer PCB · KiCad 9", "双面并排": "Both sides", "仅 F.Cu 顶层": "Front copper only", "仅 B.Cu 底层": "Back copper only", "KiCad 9 原生导出覆铜蓝图": "KiCad 9 copper layers", "⏳ 等待 Stage 3–4 点亮 · KiCad 9 双面覆铜 PCB 蓝图": "Stages 3–4 · PCB preview pending", "完成原理图 ERC 与 2 层 PCB 布线铺铜（DRC 0 错误）后，F.Cu / B.Cu 蓝图与 Gerber 制造包将自动点亮。": "Front and back copper views will appear after schematic checks, routing, copper fills and a clean design-rule check.", "引脚映射表与 1:1 物料清单（BOM）": "Pin mapping and bill of materials", "G1–G5 现场制造验收单与分类交付清单": "Assembly checks and deliverables", "打开完整制造计划 →": "Open manufacturing plan →", "共创": "Co-design", "两人分别制作的模块可组装并在穿戴时分别触发": "Two independently made panels fit together and play separately", "三类互动可辨认": "Three distinct interactions", "声光无持续自触发": "No light or audio feedback loops", "演示续航至少 2 小时": "At least two hours of operation", "新手独立复刻单片": "A beginner can reproduce one panel", "全部制造与工程文件（按用途分组 · 相对路径本地交付）": "Engineering files by purpose", "PRD、固件烧录指引与制造计划已编译为独立离线子页；3D 打印件与 PCB 装配参考模型已分组隔离，避免误打印。": "Open the project brief and manufacturing notes below. Printable parts and PCB reference models will be listed separately when available.", "06 · 工程文档、制造计划与避坑账本": "06 · Engineering documents and manufacturing notes", "独立阅读子页、设计约束、剖面图与复盘账本 · 3 项": "Three documents covering requirements, design and assembly", "文件与相对路径": "File", "用途与去向": "Purpose", "大小": "Size", "操作": "Action", "制造计划与工艺卡（Manufacturing Plan）": "Manufacturing plan", "独立页面：是否可制造判定、分批计划、3D 打印/PCB 下单与限流通电指引": "Readiness, fabrication steps, PCB options and first power-up", "打开阅读 →": "Read →", "guide/doc-prd.html（源自 ../prd.md）": "guide/doc-prd.html (from ../prd.md)", "独立格式化页面阅读": "Standalone document", "guide/doc-concepts.html（源自 ../design/concepts.md）": "guide/doc-concepts.html (from ../design/concepts.md)", "制造计划与工艺卡（Manufacturing Plan） · reTutu": "Manufacturing plan · reTutu", "分批启动建议 · 3D 打印工艺表 · PCB 下单参数 · 采购备料 · 限流通电与 G1–G5 验收": "Fabrication batches, printing, PCB ordering, sourcing, current-limited testing and final checks", "分批启动路线图": "Fabrication sequence", "设备需求：缝纫 · 手焊 · FDM · 激光切割": "Equipment · Sewing, hand soldering, FDM and laser cutting", "✅ 批次 A｜现在即可启动": "Batch A | Initial work", "请先清零阻塞项后启动制造。": "Resolve blockers before starting fabrication.", "⏳ 批次 B｜需等实物核验 / 采购后定稿": "Batch B | Awaiting measurements and parts", "3D 打印工艺卡（仅含可打印件 · 已隔离 PCB 参考模型）": "3D printing · Printable parts only", "共 0 件可打印 STL": "0 printable STL files", "当前阶段尚未生成可打印 STL。": "No printable models have been generated yet.", "PCB 制板下单参数卡": "PCB ordering", "上传 Gerber ZIP 至嘉立创 / PCB 板厂即可打样": "For custom boards, send the Gerber ZIP to the board manufacturer.", "当前项目无自制 PCB 制板任务。": "No custom PCB is planned at this stage.", "采购与备料清单（1:1 BOM）": "Procurement and bill of materials", "按清单备齐外购电子料、接插件、紧固件与耗材": "Collect components, connectors, fasteners and consumables from the list.", "暂无 BOM 数据。": "The final parts list is pending.", "焊接、烧录与首次限流通电顺序": "Soldering, flashing and first power-up", "空板目检与万用表蜂鸣档测 5V / 3V3 与 GND 间无短路，再开始焊接。": "For a custom PCB, inspect the bare board and check for shorts from 5 V and 3.3 V to ground before soldering.", "先焊低矮贴片/电阻/电容，再焊排母、接插件与开发板/编码器；焊后复测电源对地阻值。": "Fit low-profile components first, then headers, connectors and boards. Check resistance to ground again.", "首次上电务必使用带限流保护的 5V 电源或 USB 电流表，确认静态电流正常、无器件异常发热。": "Use a current-limited supply at the verified input voltage. Monitor idle current and temperature.", "通过 USB-C 编译并烧录固件，按串口日志与最小功能测试逐项验证输入输出。": "Compile and flash via USB-C. Verify inputs and outputs individually using serial logs.", "总装顺序与 G1–G5 现场验收闭环": "Final assembly and acceptance checks", "勾选进度与驾驶舱主页自动同步": "Progress syncs with the dashboard when browser storage is available.", "☀ 浅色": "☀ Light", "正交": "Orthographic", "零件矩阵：开": "Parts grid on", "▶ 自动播放": "▶ Play", "⏸ 暂停播放": "⏸ Pause"},orig=new WeakMap(),query=new URLSearchParams(location.search);
+let lang=query.get('lang');
+if(!['en','zh'].includes(lang)){lang='en';try{if(localStorage.getItem('retutu-language-v1')==='zh')lang='zh'}catch{}}
+function process(root){
+ const walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+ let node;
+ while(node=walk.nextNode()){
+ if(node.parentElement.closest('script,style,#fabLangBar'))continue;
+ const v=node.nodeValue,t=v.trim();
+ if(Object.hasOwn(map,t))orig.set(node,v);
+ const z=orig.get(node);if(!z)continue;
+ const out=lang==='en'?z.replace(z.trim(),map[z.trim()]):z;
+ if(out!==v)node.nodeValue=out;
+ }
+}
+function apply(l){
+ lang=l; document.documentElement.lang=l==='zh'?'zh-CN':'en';
+ process(document.documentElement);
+ for(const el of document.querySelectorAll('[title],[placeholder],[alt],[aria-label]')){
+ for(const k of ['title','placeholder','alt','aria-label']){
+ const v=el.getAttribute(k);if(!v)continue;
+ const key='data-original-'+k;
+ if(!el.hasAttribute(key))el.setAttribute(key,v);
+ const z=el.getAttribute(key);
+ el.setAttribute(k,l==='en'?(map[z]||z):z);
+ }}
+ for(const a of document.querySelectorAll('a[href]')){
+ const href=a.getAttribute('href');if(/^[\w-]+\.html/.test(href))a.setAttribute('href',href.split('?')[0]+'?lang='+l)
+ }
+ for(const b of document.querySelectorAll('#fabLangBar button')){
+ const on=b.id.toLowerCase().endsWith(l);b.classList.toggle('active',on);b.setAttribute('aria-pressed',on);
+ b.onclick=()=>{const choice=b.id.slice(-2).toLowerCase();try{localStorage.setItem('retutu-language-v1',choice)}catch{}
+ try{const u=new URL(location.href);u.searchParams.set('lang',choice);history.replaceState(null,'',u)}catch{}
+ apply(choice)}
+ }
+}
+apply(lang);
+new MutationObserver(()=>{if(lang==='en')process(document.body)}).observe(document.body,{subtree:true,childList:true});
 })();
-</script>
-
-</body>
-</html>
+</script></body></html>
