@@ -8,7 +8,7 @@
 
 **reTutu** is an open-source wearable instrument exploring the relationship between sound, memory, movement, and textiles.
 
-Inspired by [Benoît Maubrey's Audio Ballerinas](https://benoitmaubrey.com/audio-ballerinas/), this independent project reimagines how garments can become interfaces between the human body and its sonic environment.
+Inspired by [Benoît Maubrey's Audio Ballerinas](https://benoitmaubrey.com/audio-ballerinas/), this project reimagines how garments can become interfaces between the human body and its sonic environment with new tools I learned from Fabricademy and new products offered by Seeed Studio in 2026/27.
 
 Through digital fabrication, electronic textiles, and interactive sound, reTutu explores how individual memories can become collective experiences.
 
