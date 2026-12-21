@@ -12,6 +12,10 @@ Inspired by [Benoît Maubrey's Audio Ballerinas](https://benoitmaubrey.com/audio
 
 Through digital fabrication, electronic textiles, and interactive sound, reTutu explores how individual memories can become collective experiences.
 
+<br clear="all">
+
+---
+
 ## The Five REs
 
 - **re**member — the sounds and memories we carry.
@@ -19,6 +23,8 @@ Through digital fabrication, electronic textiles, and interactive sound, reTutu 
 - **re**play — the moments we have collected.
 - **re**connect — with one another, across species and places.
 - **re**imagine — what a garment can become.
+
+---
 
 ## Mycelium of Memories
 
