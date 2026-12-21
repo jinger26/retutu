@@ -24,7 +24,6 @@ Through digital fabrication, electronic textiles, and interactive sound, reTutu 
 - **re**connect — with one another, across species and places.
 - **re**imagine — what a garment can become.
 
----
 
 ## Mycelium of Memories
 
@@ -32,11 +31,11 @@ Drawing inspiration from mycelial networks and my collaboration with UK artist R
 
 Together, these fragments form a growing, interconnected archive of human and more-than-human experiences.
 
-<br clear="all">
+
 
 > *Every sound is a memory. Every memory is a connection.*
 
----
+
 
 ## Interactive Project Dashboard
 
