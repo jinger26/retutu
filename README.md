@@ -2,7 +2,7 @@
 
 ### A wearable archive of collective memories.
 
-<img src="images/retutu_concept.png" align="right" width="42%" alt="reTutu concept illustration">
+<img src="images/reTutu_concept.png" align="right" width="42%" alt="reTutu concept illustration">
 
 *What if we could wear our memories, and let them speak?*
 
