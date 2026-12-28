@@ -43,21 +43,30 @@ Explore the design process, hardware architecture, manufacturing plans, and deve
 
 **[Launch reTutu Dashboard →](https://jinger26.github.io/retutu/)**
 
-## Technologies
+## Why I chose reSpeaker Flex
 
-- Seeed Studio XIAO CH32X035
-- Grove Light Sensor
-- Grove MP3 V3.0
-- Addressable RGB LEDs
-- Electronic textiles
-- Computational couture
-- Digital fabrication
-- Modular open-source hardware
+I want reTutu to listen as well as play. For the wearable prototype I’ve chosen the [reSpeaker Flex XVF3800 Circular 4 with XIAO ESP32S3](https://www.seeedstudio.com/reSpeaker-Flex-XVF3800-Circular-4-with-XIAO-ESP32S3-p-6739.html). The four microphones give me a way to explore where a sound comes from. The onboard XIAO can control playback, so I can begin with one controller and leave the separate MP3 player out of the skirt.
+
+**V0.1 · A shadow plays the music box**
+
+My first bench test will use one Grove Light Sensor and a short recording stored in flash. Covering the sensor should start playback once. Holding a hand still should never restart the sample. Lifting it should stop playback and prepare the next trigger.
+
+1. Check the [Flex I²S firmware and playback example](https://wiki.seeedstudio.com/respeaker_flex_xiao_introduction/). Test at low volume through the 3.5 mm output before fitting a speaker.
+2. Confirm an exposed ADC input, its voltage range and the sensor output. Measure ambient light and hand shadow before setting the trigger threshold.
+3. Repeat the gesture 20 times, logging missed triggers, false starts and playback delay. These tests are planned, with results still to come.
+
+**Next experiment · Listening through the skirt**
+
+Could applause on my left send a pulse of light along the embroidered branches on that side? I plan to test the microphone array with my WS2813 LEDs, first on the bench and then on the body. I’ll compare results while standing and turning, with and without fabric noise and speaker playback.
+
+**Future workshop edition · A simpler instrument**
+
+For a workshop, I want participants to build one playable panel. My proposed kit pairs the [$1 XIAO CH32X035](https://wiki.seeedstudio.com/xiao-ch32x035-getting-started/) with a Grove Light Sensor, [Grove MP3 V3](https://wiki.seeedstudio.com/Grove-MP3-v3/), microSD card and speaker. The dollar refers only to the controller. I still need to verify the player’s interface and logic levels. This version would teach the same gesture without requiring the microphone array.
 
 ## Development Roadmap
 
 - [ ] V0.1 — Light-triggered sound playback
-- [ ] V0.2 — Sound-responsive illumination
+- [ ] V0.2 — Test directional lighting with the microphone array and WS2813 LEDs
 - [ ] V0.3 — Modular textile interfaces
 - [ ] V0.4 — Interspecies sound library
 - [ ] V0.5 — Collective memory network
